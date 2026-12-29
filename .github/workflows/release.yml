@@ -1,0 +1,87 @@
+name: release
+# Runs when a release is published, or by hand for an existing tag: tests, builds the wheel and the
+# source archive, runs the README quick start with the installed wheel, signs the checksums (cosign,
+# keyless) and attaches everything to the release. Nothing goes to a package index.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to (re)publish, e.g. v0.1.0; start the run from that tag"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.event.release.tag_name || inputs.tag }}
+  cancel-in-progress: false
+
+env:
+  TAG: ${{ github.event.release.tag_name || inputs.tag }}
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.TAG }}
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Tag matches the package version and the run
+        run: |
+          version=$(sed -n 's/^__version__ = "\(.*\)"$/\1/p' src/bulletproof_core/__init__.py)
+          test "v$version" = "$TAG" || { echo "tag $TAG is not v$version"; exit 1; }
+          test "$GITHUB_REF" = "refs/tags/$TAG" || { echo "start this run from the tag $TAG"; exit 1; }
+      - run: python -m unittest discover -s tests -t .
+      - name: Build
+        run: |
+          python -m venv "$RUNNER_TEMP/build"
+          "$RUNNER_TEMP/build/bin/pip" install --require-hashes --only-binary=:all: -r .github/release-requirements.txt
+          "$RUNNER_TEMP/build/bin/python" -m build --no-isolation
+      - name: The installed wheel runs the README quick start
+        run: |
+          python -m venv "$RUNNER_TEMP/try"
+          "$RUNNER_TEMP/try/bin/pip" install --no-index dist/*.whl
+          BULLETPROOF_INSTALLED_PYTHON="$RUNNER_TEMP/try/bin/python" python tools/run_no_skip.py tests.test_release.QuickStart.test_installed
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write # attach the files to the release
+      id-token: write # keyless cosign signature
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+        with:
+          cosign-release: v3.1.5
+      - name: Checksums and signature
+        working-directory: dist
+        run: |
+          sha256sum -- *.whl *.tar.gz > SHA256SUMS
+          cosign sign-blob --yes --bundle SHA256SUMS.sigstore.json SHA256SUMS
+          cosign verify-blob --bundle SHA256SUMS.sigstore.json \
+            --certificate-identity "https://github.com/$GITHUB_REPOSITORY/.github/workflows/release.yml@refs/tags/$TAG" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com SHA256SUMS
+      - name: Attach to the release
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release upload "$TAG" --clobber -- *.whl *.tar.gz SHA256SUMS SHA256SUMS.sigstore.json

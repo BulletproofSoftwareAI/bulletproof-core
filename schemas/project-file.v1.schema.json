@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:bulletproof:project-file:v1",
+  "title": "bulletproof-core project file v1",
+  "description": "bulletproof-project.json at the root of a repository: the rules, the core version and the plan a team expects of every adapter. An adapter reports what differs; the file changes no decision. At most 64 KiB.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "core_version", "rules"],
+  "properties": {
+    "format": {"const": "bulletproof-project/v1"},
+    "core_version": {"type": "string", "pattern": "^[0-9][0-9A-Za-z.+-]{0,31}$"},
+    "rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["policies", "settings"],
+      "properties": {
+        "policies": {
+          "description": "The policies everybody runs. Running more is no difference.",
+          "type": "array",
+          "maxItems": 64,
+          "items": {"type": "string", "pattern": "^[A-Za-z0-9_.-]{1,64}$"}
+        },
+        "settings": {
+          "description": "Settings by environment variable name. An adapter compares only those the core knows, and only for policies it runs.",
+          "type": "object",
+          "maxProperties": 64,
+          "propertyNames": {"pattern": "^[A-Z][A-Z0-9_]{0,63}$"},
+          "additionalProperties": {"type": "string", "pattern": "^[ -~]{0,64}$"}
+        }
+      }
+    },
+    "plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {
+          "description": "Relative to the repository, with / between its parts and no part that is empty, . or ..",
+          "type": "string",
+          "pattern": "^(?!\\.{0,2}(/|$))(?!.*/\\.{0,2}(/|$))[^\\\\\\u0000-\\u001f\\u007f]{1,512}$"
+        },
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    }
+  }
+}

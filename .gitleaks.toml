@@ -1,0 +1,13 @@
+# gitleaks config for bulletproof-core.
+# The credential_write_guard golden corpus holds synthetic, structurally invalid
+# credential-shaped values (the guard must deny them); none is live. Every other
+# path is scanned with the default rules.
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Synthetic credential-shaped fixtures in the credential_write_guard corpus"
+paths = [
+  '''^tests/golden/claude_code/credential_write_guard/(payloads|cases)\.jsonl$''',
+]

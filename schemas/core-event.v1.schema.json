@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:bulletproof:payload:core-event:v1",
+  "title": "bulletproof-core CoreEvent v1",
+  "description": "Payload profile for events/v1 events with category \"bulletproof.core_event\". The events/v1 type equals kind, and correlation_id equals session_id, or is null when session_id is empty.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "session_id", "framework", "adapter_version"],
+  "properties": {
+    "kind": {
+      "enum": ["session_start", "prompt", "pre_tool", "post_tool", "stop", "subagent_stop"]
+    },
+    "session_id": {"type": "string"},
+    "framework": {"type": "string"},
+    "adapter_version": {"type": "string"},
+    "build_id": {"type": ["string", "null"]},
+    "tool_use_id": {"type": ["string", "null"]},
+    "agent_id": {"type": ["string", "null"]},
+    "parent_agent_id": {"type": ["string", "null"]},
+    "tool": {
+      "oneOf": [
+        {"type": "null"},
+        {"$ref": "#/$defs/toolRef"}
+      ]
+    },
+    "result": {},
+    "claim": {"type": ["string", "null"]},
+    "evidence": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/toolRecord"}
+    },
+    "person": {
+      "oneOf": [
+        {"type": "null"},
+        {"$ref": "#/$defs/person"}
+      ]
+    }
+  },
+  "$defs": {
+    "person": {
+      "description": "The person behind the event. Optional: events written before the field existed have none. \"verified\" is reserved for a component that has checked a sign-in; bulletproof-core refuses it on input until there is one.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "assurance"],
+          "properties": {
+            "id": {"type": "null"},
+            "assurance": {"const": "unknown"}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "assurance"],
+          "properties": {
+            "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:@-]{0,127}$"},
+            "assurance": {"enum": ["self-declared", "verified"]}
+          }
+        }
+      ]
+    },
+    "toolCategory": {
+      "enum": ["shell", "file_write", "file_read", "file_edit", "mcp", "web", "memory", "other"]
+    },
+    "toolRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "category", "input"],
+      "properties": {
+        "name": {"type": "string"},
+        "category": {"$ref": "#/$defs/toolCategory"},
+        "input": {"type": "object"}
+      }
+    },
+    "toolRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["seq", "category", "name", "input", "output", "exit_status", "ts"],
+      "properties": {
+        "seq": {"type": "integer"},
+        "category": {"$ref": "#/$defs/toolCategory"},
+        "name": {"type": "string"},
+        "input": {"type": "object"},
+        "output": {"type": "string"},
+        "exit_status": {"type": ["integer", "null"]},
+        "ts": {"type": "string"}
+      }
+    }
+  }
+}

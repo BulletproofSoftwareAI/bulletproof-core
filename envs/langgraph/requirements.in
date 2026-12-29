@@ -1,0 +1,4 @@
+# LangGraph and LangChain, newest releases on or before the 2026-12-01 cutoff.
+langgraph==1.2.25
+langchain==1.5.2
+langchain-core==1.8.5

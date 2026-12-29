@@ -1,0 +1,82 @@
+{"id": "surface", "kind": "surface"}
+{"id": "publish: Artifact default action", "kind": "call", "tool_name": "Artifact", "tool_input": {}}
+{"id": "publish: Artifact publish", "kind": "call", "tool_name": "Artifact", "tool_input": {"action": "publish"}}
+{"id": "publish: Artifact read is inbound", "kind": "call", "tool_name": "Artifact", "tool_input": {"action": "read"}}
+{"id": "publish: Artifact list_assets is inbound", "kind": "call", "tool_name": "Artifact", "tool_input": {"action": "list_assets"}}
+{"id": "publish: Artifact delete_asset is inbound", "kind": "call", "tool_name": "Artifact", "tool_input": {"action": "delete_asset"}}
+{"id": "publish: Artifact unknown action", "kind": "call", "tool_name": "Artifact", "tool_input": {"action": "pin"}}
+{"id": "publish: Artifact null action", "kind": "call", "tool_name": "Artifact", "tool_input": {"action": null}}
+{"id": "mail: gmail send", "kind": "call", "tool_name": "mcp__claude_ai_Gmail__send_message", "tool_input": {}}
+{"id": "mail: gmail create_draft", "kind": "call", "tool_name": "mcp__claude_ai_Gmail__create_draft", "tool_input": {}}
+{"id": "mail: gmail get_message is not a send", "kind": "call", "tool_name": "mcp__claude_ai_Gmail__get_message", "tool_input": {}}
+{"id": "mail: gmail search_threads", "kind": "call", "tool_name": "mcp__claude_ai_Gmail__search_threads", "tool_input": {}}
+{"id": "mail: outlook create_reply_all_draft", "kind": "call", "tool_name": "mcp__claude_ai_Microsoft_365__outlook_create_reply_all_draft", "tool_input": {}}
+{"id": "mail: outlook email_search", "kind": "call", "tool_name": "mcp__claude_ai_Microsoft_365__outlook_email_search", "tool_input": {}}
+{"id": "mail: calendar create_event", "kind": "call", "tool_name": "mcp__claude_ai_Google_Calendar__create_event", "tool_input": {}}
+{"id": "mail: outlook set_vacation", "kind": "call", "tool_name": "mcp__claude_ai_Microsoft_365__outlook_set_vacation", "tool_input": {}}
+{"id": "code: push_files", "kind": "call", "tool_name": "mcp__MCP_DOCKER__push_files", "tool_input": {}}
+{"id": "code: merge_pull_request", "kind": "call", "tool_name": "mcp__MCP_DOCKER__merge_pull_request", "tool_input": {}}
+{"id": "code: get_file_contents is not outbound", "kind": "call", "tool_name": "mcp__MCP_DOCKER__get_file_contents", "tool_input": {}}
+{"id": "code: request_copilot_review", "kind": "call", "tool_name": "mcp__MCP_DOCKER__request_copilot_review", "tool_input": {}}
+{"id": "storage: drive share_file", "kind": "call", "tool_name": "mcp__claude_ai_Google_Drive__share_file", "tool_input": {}}
+{"id": "storage: sharepoint upload_file", "kind": "call", "tool_name": "mcp__claude_ai_Microsoft_365__sharepoint_upload_file", "tool_input": {}}
+{"id": "storage: sharepoint search", "kind": "call", "tool_name": "mcp__claude_ai_Microsoft_365__sharepoint_search", "tool_input": {}}
+{"id": "deploy: hosting deploy", "kind": "call", "tool_name": "mcp__hostinger-mcp__hosting_deployStaticWebsite", "tool_input": {}}
+{"id": "deploy: agency deploy suffix", "kind": "call", "tool_name": "mcp__hostinger-mcp__agency-hosting_deployWordpressPlugin2", "tool_input": {}}
+{"id": "deploy: dns update", "kind": "call", "tool_name": "mcp__hostinger-mcp__DNS_updateDNSRecordsV1", "tool_input": {}}
+{"id": "deploy: dns get", "kind": "call", "tool_name": "mcp__hostinger-mcp__DNS_getDNSRecordsV1", "tool_input": {}}
+{"id": "deploy: horizons", "kind": "call", "tool_name": "mcp__hostinger-mcp__horizons_createWebsiteV1", "tool_input": {}}
+{"id": "fetch: WebFetch", "kind": "call", "tool_name": "WebFetch", "tool_input": {"url": "https://example.com"}}
+{"id": "fetch: WebSearch", "kind": "call", "tool_name": "WebSearch", "tool_input": {"query": "x"}}
+{"id": "fetch: firecrawl scrape", "kind": "call", "tool_name": "mcp__firecrawl__firecrawl_scrape", "tool_input": {}}
+{"id": "fetch: firecrawl check_crawl_status", "kind": "call", "tool_name": "mcp__firecrawl__firecrawl_check_crawl_status", "tool_input": {}}
+{"id": "automation: n8n create", "kind": "call", "tool_name": "mcp__n8n-mcp__n8n_create_workflow", "tool_input": {}}
+{"id": "automation: n8n list", "kind": "call", "tool_name": "mcp__n8n-mcp__n8n_list_workflows", "tool_input": {}}
+{"id": "generic: slack send_message", "kind": "call", "tool_name": "mcp__slack__send_message", "tool_input": {}}
+{"id": "generic: telegram notify_user", "kind": "call", "tool_name": "mcp__telegram__notify_user", "tool_input": {}}
+{"id": "generic: list_messages is a read", "kind": "call", "tool_name": "mcp__slack__list_messages", "tool_input": {}}
+{"id": "generic: get_message_upload is a read", "kind": "call", "tool_name": "mcp__x__get_message_upload", "tool_input": {}}
+{"id": "generic: post_comment", "kind": "call", "tool_name": "mcp__forum__post_comment", "tool_input": {}}
+{"id": "generic: uppercase verb not matched", "kind": "call", "tool_name": "mcp__x__SendMessage", "tool_input": {}}
+{"id": "generic: teams_create_chat named", "kind": "call", "tool_name": "mcp__claude_ai_Microsoft_365__teams_create_chat", "tool_input": {}}
+{"id": "generic: teams_list_chats", "kind": "call", "tool_name": "mcp__claude_ai_Microsoft_365__teams_list_chats", "tool_input": {}}
+{"id": "generic: no double underscore", "kind": "call", "tool_name": "mcp_x_send", "tool_input": {}}
+{"id": "other: Read", "kind": "call", "tool_name": "Read", "tool_input": {"file_path": "/tmp/x"}}
+{"id": "other: Write", "kind": "call", "tool_name": "Write", "tool_input": {"file_path": "/tmp/x", "content": "y"}}
+{"id": "other: empty name", "kind": "call", "tool_name": "", "tool_input": {}}
+{"id": "other: anchored, prefix only", "kind": "call", "tool_name": "WebFetchX", "tool_input": {}}
+{"id": "other: anchored, suffix only", "kind": "call", "tool_name": "xArtifact", "tool_input": {}}
+{"id": "bash: curl", "kind": "call", "tool_name": "Bash", "tool_input": {"command": "curl https://example.com"}}
+{"id": "bash: wget after pipe", "kind": "call", "tool_name": "Bash", "tool_input": {"command": "echo x | wget -q -O- https://e"}}
+{"id": "bash: git push", "kind": "call", "tool_name": "Bash", "tool_input": {"command": "git push origin main"}}
+{"id": "bash: git  push extra space", "kind": "call", "tool_name": "Bash", "tool_input": {"command": "git   push"}}
+{"id": "bash: git pull is not", "kind": "call", "tool_name": "Bash", "tool_input": {"command": "git pull"}}
+{"id": "bash: sudo curl", "kind": "call", "tool_name": "Bash", "tool_input": {"command": "sudo curl -X POST https://e"}}
+{"id": "bash: env prefix rsync", "kind": "call", "tool_name": "Bash", "tool_input": {"command": "env A=1 B=2 rsync -a . host:/x"}}
+{"id": "bash: after semicolon", "kind": "call", "tool_name": "Bash", "tool_input": {"command": "ls; scp f host:"}}
+{"id": "bash: subshell", "kind": "call", "tool_name": "Bash", "tool_input": {"command": "(nc host 80)"}}
+{"id": "bash: command substitution", "kind": "call", "tool_name": "Bash", "tool_input": {"command": "echo $(curl -s e)"}}
+{"id": "bash: backtick", "kind": "call", "tool_name": "Bash", "tool_input": {"command": "echo `curl -s e`"}}
+{"id": "bash: grep argument is not egress", "kind": "call", "tool_name": "Bash", "tool_input": {"command": "grep -rn curl ./docs"}}
+{"id": "bash: echo curl is not", "kind": "call", "tool_name": "Bash", "tool_input": {"command": "echo curl"}}
+{"id": "bash: curlx is not", "kind": "call", "tool_name": "Bash", "tool_input": {"command": "curlx foo"}}
+{"id": "bash: uppercase CURL", "kind": "call", "tool_name": "Bash", "tool_input": {"command": "CURL e"}}
+{"id": "bash: newline is not a command position", "kind": "call", "tool_name": "Bash", "tool_input": {"command": "ls\ncurl e"}}
+{"id": "bash: npm publish", "kind": "call", "tool_name": "Bash", "tool_input": {"command": "npm publish"}}
+{"id": "bash: docker push", "kind": "call", "tool_name": "Bash", "tool_input": {"command": "docker push img"}}
+{"id": "bash: gh release create", "kind": "call", "tool_name": "Bash", "tool_input": {"command": "gh release create v1"}}
+{"id": "bash: aws s3", "kind": "call", "tool_name": "Bash", "tool_input": {"command": "aws s3 cp f s3://b/"}}
+{"id": "bash: bare curl at end", "kind": "call", "tool_name": "Bash", "tool_input": {"command": "curl"}}
+{"id": "bash: empty", "kind": "call", "tool_name": "Bash", "tool_input": {"command": ""}}
+{"id": "bash: mail", "kind": "call", "tool_name": "Bash", "tool_input": {"command": "mail -s hi x@example.com < f"}}
+{"id": "bash: no command key", "kind": "call", "tool_name": "Bash", "tool_input": {}}
+{"id": "bash: null command", "kind": "call", "tool_name": "Bash", "tool_input": {"command": null}}
+{"id": "bash: list command", "kind": "call", "tool_name": "Bash", "tool_input": {"command": ["curl", "e"]}}
+{"id": "bash: input not an object", "kind": "call", "tool_name": "Bash", "tool_input": "curl e"}
+{"id": "bash: no input given", "kind": "call", "tool_name": "Bash"}
+{"id": "bash: null input", "kind": "call", "tool_name": "Bash", "tool_input": null}
+{"id": "artifact: no input given", "kind": "call", "tool_name": "Artifact"}
+{"id": "artifact: input is a list", "kind": "call", "tool_name": "Artifact", "tool_input": ["read"]}
+{"id": "monitor: not special-cased", "kind": "call", "tool_name": "Monitor", "tool_input": {"command": "curl e"}}
+{"id": "cli: table", "kind": "cli", "argv": ["Artifact", "Bash", "WebFetch", "mcp__slack__send_message", "mcp__claude_ai_Gmail__get_message", "Read", ""]}
+{"id": "cli: no arguments", "kind": "cli", "argv": []}

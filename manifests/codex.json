@@ -1,0 +1,31 @@
+{
+  "adapter": "codex",
+  "framework": "codex",
+  "framework_versions": "0.172.0",
+  "levels": {
+    "tool_guard": "blocking",
+    "input_modify": "blocking",
+    "done_check": "unavailable",
+    "context_inject": "unavailable",
+    "subagent_check": "unavailable",
+    "memory": "unavailable",
+    "trust_check": "unavailable"
+  },
+  "notes": {
+    "tool_guard": "A PreToolUse hook denies a shell call before it runs; proved by tests/integration/test_codex_live.py::CodexLiveTest.test_deny_blocks_shell_call. requires_check: blocking only after `python -m bulletproof_core.adapters.codex check` passes; Codex skips untrusted hooks silently. The check runs per project (--project, default the current directory): it asks Codex itself whether the hook is trusted and for the project's effective config, so any .codex/config.toml in the trusted tree (every directory under the git root, scanned when the check runs; a scan that stops at --max-dirs or cannot list a directory fails) that sets codex_hooks = false or unified_exec_tty = true fails it; it requires [features] unified_exec_tty = false in the user-level config, runs the policy under the hook's own timeout, and proves the deny end to end in a copy of the project (docs/codex.md; tests/integration/test_codex_live.py CodexCheckLiveTest). write_stdin: no PreToolUse hook sees text typed into a running session, so a tty shell is an unhooked path to commands (CODEX_PROBE.md B2). It is covered only by [features] unified_exec_tty = false: Codex then refuses tty sessions, and a non-tty session's stdin is closed. The check fails without that setting (tests/integration/test_codex_live.py CodexInteractiveTerminalLiveTest). An ask verdict is rendered as deny, because Codex 0.172.0 runs the tool on permissionDecision ask (conformance/drivers/CODEX_PROBE.md, Q4 and Q8). Matcher * also routes apply_patch, view_image, sub-agent and mcp__* calls to the policy; shell calls (tool_name Bash) and apply_patch are live-tested (CodexLiveTest.test_a_credential_in_a_patch_is_blocked). A patch typed as a shell command is seen as a command, not as a write, so credential_write_guard does not read it. Limits: Bulletproof guards the agent, not the person launching Codex; run-time flags (-c, --enable, --ignore-user-config, --profile) and any project the user trusts can switch it off, and another trusted PreToolUse hook can rewrite a call after Bulletproof judged it (the check warns) (docs/codex.md, \"What the check cannot promise\").",
+    "input_modify": "A PreToolUse hook returns updatedInput together with permissionDecision allow, and the shell call runs with the rewritten input; proved by tests/integration/test_codex_live.py::CodexLiveTest.test_modify_rewrites_shell_call. requires_check: blocking only after `python -m bulletproof_core.adapters.codex check` passes; Codex skips untrusted hooks silently. The check runs per project (--project, default the current directory): it asks Codex itself whether the hook is trusted and for the project's effective config, so any .codex/config.toml in the trusted tree (every directory under the git root, scanned when the check runs; a scan that stops at --max-dirs or cannot list a directory fails) that sets codex_hooks = false or unified_exec_tty = true fails it; it requires [features] unified_exec_tty = false in the user-level config, runs the policy under the hook's own timeout, and proves the deny end to end in a copy of the project (docs/codex.md; tests/integration/test_codex_live.py CodexCheckLiveTest). Text typed with write_stdin is never rewritten; see tool_guard. Codex 0.172.0 ignores updatedInput without allow (CODEX_PROBE.md Q5). Only shell calls are live-tested. Limits: Bulletproof guards the agent, not the person launching Codex; run-time flags (-c, --enable, --ignore-user-config, --profile) and any project the user trusts can switch it off, and another trusted PreToolUse hook can rewrite a call after Bulletproof judged it (the check warns) (docs/codex.md, \"What the check cannot promise\").",
+    "done_check": "Unavailable: no test drives a Stop through codex_hook yet. The probe found that a Codex 0.172.0 Stop hook can block with decision block, and that the re-prompting has no loop cap (CODEX_PROBE.md Q6).",
+    "context_inject": "Unavailable: the adapter does not render context yet, and no test proves it. The probe found that SessionStart and UserPromptSubmit additionalContext reach the model (CODEX_PROBE.md Q7).",
+    "subagent_check": "Unavailable: SubagentStop was not seen firing in Codex 0.172.0 (CODEX_PROBE.md Q2), and the adapter refuses it.",
+    "memory": "Unavailable: recall depends on context injection, which is not proved for this adapter.",
+    "trust_check": "Unavailable: no trust-check policy has been run through codex_hook. It would use the same PreToolUse deny path as tool_guard."
+  },
+  "policy_levels": {
+    "approval_gate": "unavailable",
+    "session_collision_guard": "unavailable"
+  },
+  "policy_notes": {
+    "approval_gate": "Unavailable: the policy acts on the names of mail and publishing tools, which Codex gets from MCP servers, and no test has run an MCP tool through codex_hook. It would use the same PreToolUse deny path as tool_guard.",
+    "session_collision_guard": "Unavailable: the policy compares a file with what the session read, and Codex reads files through the shell, so no event says which file was read. The hook also gives policies no state directory."
+  }
+}

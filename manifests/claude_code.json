@@ -1,0 +1,23 @@
+{
+  "adapter": "claude_code",
+  "framework": "claude_code",
+  "framework_versions": ">=2.0.10",
+  "levels": {
+    "tool_guard": "blocking",
+    "input_modify": "blocking",
+    "done_check": "blocking",
+    "context_inject": "blocking",
+    "subagent_check": "blocking",
+    "memory": "blocking",
+    "trust_check": "blocking"
+  },
+  "notes": {
+    "tool_guard": "A PreToolUse hook can deny or ask before the tool runs.",
+    "input_modify": "A PreToolUse hook can return updatedInput, which replaces the tool input before it runs.",
+    "done_check": "A Stop hook can block the stop with a reason, so the agent keeps working.",
+    "context_inject": "SessionStart and UserPromptSubmit hooks can add context before the model responds.",
+    "subagent_check": "A SubagentStop hook can block the subagent's stop with a reason, so the subagent keeps working. Every verdict but allow blocks. Whether a check that cannot run (a timeout or an outage) blocks or passes is the policy's choice, not the adapter's.",
+    "memory": "Recall runs in SessionStart and UserPromptSubmit hooks and is injected as context before the model responds.",
+    "trust_check": "A PreToolUse trust check can deny the tool call; it is on by default in the Claude Code plugin."
+  }
+}

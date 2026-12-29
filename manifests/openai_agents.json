@@ -1,0 +1,23 @@
+{
+  "adapter": "openai_agents",
+  "framework": "openai_agents",
+  "framework_versions": "==0.26.2",
+  "levels": {
+    "tool_guard": "blocking",
+    "input_modify": "unavailable",
+    "done_check": "unavailable",
+    "context_inject": "unavailable",
+    "subagent_check": "unavailable",
+    "memory": "unavailable",
+    "trust_check": "unavailable"
+  },
+  "notes": {
+    "tool_guard": "Guards the model's tool calls and catches setup changes made after protect(). It does not defend against code in the same process that deliberately tampers with the guardrail or hooks. protect() attaches a tool input guardrail that rejects a denied call before a FunctionTool or local MCP server tool runs (test_deny_blocks_function_tool, test_mcp_server_tool_is_guarded); ask is rejected with 'approval required' (test_ask_is_rejected_with_approval_required). Only a clean allow runs the tool: a continue never cancels ask or modify, and a continue or unknown verdict is refused (test_continue_never_cancels_ask_or_modify). Guardrails do not cover FileSearchTool, WebSearchTool, ComputerTool, HostedMCPTool, CustomTool, ShellTool, ApplyPatchTool, LocalShellTool, ImageGenerationTool, CodeInterpreterTool, ToolSearchTool, ProgrammaticToolCallingTool, handoffs, Agent.as_tool() or sandbox capabilities, so protect() refuses them unless allow_uncovered=True (test_uncovered_web_search_and_shell_tools_refused, test_uncovered_as_tool_and_handoff_refused). Failure handling: translating the call fails closed with 'bulletproof: tool call could not be checked (<ExcType>)' (test_glue_exception_fails_closed). The policies run through the core's decide() (src/bulletproof_core/decide.py), whose module docstring defines the one fail-open boundary shared with the other adapters. Only an exception raised by calling a validated policy's evaluate fails open (that policy counts as allow); everything else refuses. The others still decide (test_raising_policy_fails_open). A malformed policy (one that policies.validate_policy rejects), a result that is not a genuine Verdict (a plain string is refused) or a verdict that cannot be combined refuses the call with 'bulletproof: <reason>', such as 'bulletproof: verdict could not be applied (<ExcType>)'; rendering fails closed the same way. Only a decision that is Decision.ALLOW runs the tool (test_only_a_genuine_allow_runs_the_tool). The setup, as agent.get_all_tools() resolves it, is re-checked at every agent start, before every model call and before every tool body, and that check fails CLOSED by design: a tool, handoff or MCP server added after protect(), or our guardrail removed or its function swapped, halts the run with UnprotectedChange (test_tool_appended_after_protect_is_refused, test_clone_with_new_tools_is_refused, test_handoff_appended_after_protect_is_refused, test_tool_added_mid_run_is_refused_before_the_next_model_call, test_get_all_tools_hidden_tool_is_refused, test_swapped_guardrail_function_is_refused, test_guardrail_stripped_mid_turn_is_caught_before_the_tool_body); every guarded call repeats the check and is refused with 'bulletproof: agent changed after protect()' on a change, including reassigned agent.hooks (test_reassigned_hooks_are_caught_on_guarded_calls). A plain clone() stays guarded (test_plain_clone_stays_guarded_and_runs_allowed_tools). SandboxAgent is refused outright, because its tools run on a separate execution agent (test_sandbox_agent_is_refused_outright). Apply protect() to the final agent: with agent.hooks replaced or clone(hooks=...), a tool added without our guardrail runs unchecked (test_replacing_hooks_voids_protection).",
+    "input_modify": "A tool input guardrail cannot rewrite tool arguments, so a modify verdict is rejected: the tool does not run and it is never silently allowed (test_modify_is_rejected_never_allowed).",
+    "done_check": "protect() adds no output guardrail. The probe shows an output guardrail can halt a false 'done' by raising OutputGuardrailTripwireTriggered (conformance/drivers/OPENAI_AGENTS_PROBE.md, Q4), but no adapter test proves it.",
+    "context_inject": "The adapter adds nothing to the model's context.",
+    "subagent_check": "Handoffs and Agent.as_tool() sub-agents are refused by protect() as uncovered; no sub-agent check is implemented.",
+    "memory": "No memory recall is wired for this framework.",
+    "trust_check": "No trust check is wired for this framework; tool_guard carries tool-call policies only."
+  }
+}

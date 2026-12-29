@@ -1,0 +1,93 @@
+# The adapters in real LangGraph and OpenAI Agents SDK runs, at the versions pinned in envs/. The models are
+# scripted: no network at test time and no API key. A skipped test is a failure here. It runs when a file it
+# covers changes, on a version tag, and by hand. Before a release, start it by hand if no tag run is planned.
+name: Frameworks
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - envs/langgraph/**
+      - envs/openai_agents/**
+      - tools/envs.py
+      - tools/run_no_skip.py
+      - .github/uv-requirements.txt
+      - src/bulletproof_core/*.py
+      - src/bulletproof_core/adapters/__init__.py
+      - src/bulletproof_core/adapters/_host.py
+      - src/bulletproof_core/adapters/langgraph.py
+      - src/bulletproof_core/adapters/openai_agents.py
+      - src/bulletproof_core/adapters/claude_code.py
+      - src/bulletproof_core/adapters/claude_code_hook.py
+      - src/bulletproof_core/adapters/claude_code_transcript.py
+      - src/bulletproof_core/policies/__init__.py
+      - src/bulletproof_core/policies/approval_gate.py
+      - src/bulletproof_core/policies/approval_gate_lib.py
+      - src/bulletproof_core/policies/base.py
+      - src/bulletproof_core/policies/credential_write_guard.py
+      - src/bulletproof_core/policies/destructive_action_guard.py
+      - src/bulletproof_core/policies/done_check.py
+      - src/bulletproof_core/policies/install_gate_guard.py
+      - src/bulletproof_core/policies/install_gate_host.py
+      - src/bulletproof_core/policies/outbound_surface.py
+      - src/bulletproof_core/policies/policy_engine.py
+      - src/bulletproof_core/policies/secret_output_guard.py
+      - src/bulletproof_core/policies/self_kill_guard.py
+      - src/bulletproof_core/policies/session_collision_guard.py
+      - src/bulletproof_core/policies/team_approval_gate.py
+      - conformance/**
+      - manifests/**
+      - tests/__init__.py
+      - tests/hostile_policies.py
+      - tests/integration/__init__.py
+      - tests/integration/policy_cases.py
+      - tests/integration/test_langgraph_live.py
+      - tests/integration/test_openai_agents_live.py
+      - tests/test_envs.py
+      - .github/workflows/frameworks.yml
+  push:
+    tags: ['*v[0-9]*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  frameworks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        id: python
+        with:
+          python-version: '3.12'
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        id: cache
+        with:
+          path: .venvs
+          key: venvs-${{ runner.os }}-${{ steps.python.outputs.python-version }}-${{ hashFiles('envs/langgraph/requirements.lock', 'envs/openai_agents/requirements.lock', 'tools/envs.py') }}
+      - name: Build the pinned environments
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          pip install --require-hashes --only-binary :all: -r .github/uv-requirements.txt
+          python tools/envs.py build langgraph
+          python tools/envs.py build openai_agents
+      # Saved before any test runs, so nothing a test changes comes back in a later run.
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        if: steps.cache.outputs.cache-hit != 'true'
+        with:
+          path: .venvs
+          key: venvs-${{ runner.os }}-${{ steps.python.outputs.python-version }}-${{ hashFiles('envs/langgraph/requirements.lock', 'envs/openai_agents/requirements.lock', 'tools/envs.py') }}
+      - name: The environments match their pins, and the LangGraph driver runs
+        run: >-
+          python tools/run_no_skip.py
+          tests.test_envs.BuiltEnvTest.test_langgraph
+          tests.test_envs.BuiltEnvTest.test_openai_agents
+          tests.integration.test_langgraph_live.LiveDriverTest
+      - name: The LangGraph adapter in real agent runs
+        run: .venvs/langgraph/bin/python tools/run_no_skip.py tests.integration.test_langgraph_live.LiveMiddlewareTest
+      - name: The OpenAI Agents SDK adapter in real agent runs
+        run: >-
+          .venvs/openai_agents/bin/python tools/run_no_skip.py
+          tests.integration.test_openai_agents_live.LiveGuardrailTest
+          tests.integration.test_openai_agents_live.LiveDaemonTest

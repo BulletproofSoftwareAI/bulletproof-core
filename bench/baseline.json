@@ -1,0 +1,844 @@
+{
+  "self_kill_guard": {
+    "p50_ms": 94.09,
+    "p95_ms": 105.57,
+    "n": 200,
+    "python": "CPython 3.9.6",
+    "machine": "Apple M4 Max, 16 cores",
+    "baseline_tag": "governance--v0.5.0",
+    "date": "2026-12-15",
+    "rounds": 5,
+    "warmup": 20,
+    "payloads": 34,
+    "max_payload_bytes": 65536,
+    "ancestry_depth": 6,
+    "budget": "after_port p95 <= 1.10 x old p95, same interpreter (enforced from H5)",
+    "core_note": "No policy is ported yet (H5 ports the guards). core_full_path ran the core hook with a registered no-op allow policy: stdin read, parse, to_core_event, lazy imports, stdout guard, evaluate and render, so its figures are the hook's own overhead on the full path, not a guard's work; the budget and headroom_ms come from it. core_lookup_only ran the hook with this guard's name, which is not registered, so it exits at the policy lookup before reading stdin; it is kept for comparison only. H5/H6 re-measure the ported policy into after_port.",
+    "loaded": false,
+    "budget_gap": null,
+    "by_python": [
+      {
+        "python": "CPython 3.9.6",
+        "old": {
+          "p50_ms": 94.09,
+          "p95_ms": 105.57,
+          "n": 200,
+          "p95_min_ms": 103.9,
+          "p95_max_ms": 109.9,
+          "rounds": [
+            {
+              "p50_ms": 95.05,
+              "p95_ms": 106.83
+            },
+            {
+              "p50_ms": 94.86,
+              "p95_ms": 109.9
+            },
+            {
+              "p50_ms": 93.7,
+              "p95_ms": 103.9
+            },
+            {
+              "p50_ms": 94.09,
+              "p95_ms": 105.53
+            },
+            {
+              "p50_ms": 93.45,
+              "p95_ms": 105.57
+            }
+          ]
+        },
+        "core_full_path": {
+          "p50_ms": 57.53,
+          "p95_ms": 63.37,
+          "n": 200,
+          "p95_min_ms": 62.94,
+          "p95_max_ms": 64.09,
+          "rounds": [
+            {
+              "p50_ms": 58.03,
+              "p95_ms": 64.09
+            },
+            {
+              "p50_ms": 57.65,
+              "p95_ms": 63.76
+            },
+            {
+              "p50_ms": 57.53,
+              "p95_ms": 62.94
+            },
+            {
+              "p50_ms": 57.48,
+              "p95_ms": 63.36
+            },
+            {
+              "p50_ms": 57.45,
+              "p95_ms": 63.37
+            }
+          ]
+        },
+        "core_lookup_only": {
+          "p50_ms": 56.24,
+          "p95_ms": 61.75,
+          "n": 200,
+          "p95_min_ms": 61.23,
+          "p95_max_ms": 62.6,
+          "rounds": [
+            {
+              "p50_ms": 56.89,
+              "p95_ms": 62.6
+            },
+            {
+              "p50_ms": 56.24,
+              "p95_ms": 61.89
+            },
+            {
+              "p50_ms": 56.29,
+              "p95_ms": 61.23
+            },
+            {
+              "p50_ms": 56.12,
+              "p95_ms": 61.3
+            },
+            {
+              "p50_ms": 56.05,
+              "p95_ms": 61.75
+            }
+          ]
+        },
+        "headroom_ms": 52.76,
+        "load": {
+          "cores": 16,
+          "threshold_1min": 8.0,
+          "rounds": [
+            {
+              "start": [
+                4.44,
+                4.38,
+                5.03
+              ],
+              "end": [
+                4.43,
+                4.4,
+                5.0
+              ]
+            },
+            {
+              "start": [
+                4.43,
+                4.4,
+                5.0
+              ],
+              "end": [
+                3.9,
+                4.27,
+                4.92
+              ]
+            },
+            {
+              "start": [
+                3.9,
+                4.27,
+                4.92
+              ],
+              "end": [
+                3.99,
+                4.24,
+                4.88
+              ]
+            },
+            {
+              "start": [
+                3.99,
+                4.24,
+                4.88
+              ],
+              "end": [
+                3.09,
+                3.97,
+                4.75
+              ]
+            },
+            {
+              "start": [
+                3.09,
+                3.97,
+                4.75
+              ],
+              "end": [
+                3.84,
+                4.01,
+                4.72
+              ]
+            }
+          ],
+          "loaded": false
+        },
+        "core_imports": {
+          "method": "measured 2026-12-15 with CPython 3.9.6 -X importtime, median of 7 runs; cumulative ms, nested and first-importer-pays; lookup-only path",
+          "cumulative_ms": {
+            "bulletproof_core.adapters.claude_code": 5.52,
+            "bulletproof_core.events": 4.34,
+            "dataclasses": 0.0,
+            "inspect": 0.0,
+            "subprocess": 0.0,
+            "json": 21.99,
+            "contextlib": 0.0,
+            "typing": 0.0
+          }
+        },
+        "after_port": null
+      },
+      {
+        "python": "CPython 3.14.7",
+        "old": {
+          "p50_ms": 57.44,
+          "p95_ms": 65.99,
+          "n": 200,
+          "p95_min_ms": 63.26,
+          "p95_max_ms": 68.11,
+          "rounds": [
+            {
+              "p50_ms": 53.55,
+              "p95_ms": 63.26
+            },
+            {
+              "p50_ms": 62.82,
+              "p95_ms": 68.11
+            },
+            {
+              "p50_ms": 61.05,
+              "p95_ms": 67.2
+            },
+            {
+              "p50_ms": 57.44,
+              "p95_ms": 65.79
+            },
+            {
+              "p50_ms": 57.28,
+              "p95_ms": 65.99
+            }
+          ]
+        },
+        "core_full_path": {
+          "p50_ms": 23.79,
+          "p95_ms": 26.11,
+          "n": 200,
+          "p95_min_ms": 25.62,
+          "p95_max_ms": 26.23,
+          "rounds": [
+            {
+              "p50_ms": 22.32,
+              "p95_ms": 26.05
+            },
+            {
+              "p50_ms": 24.89,
+              "p95_ms": 26.19
+            },
+            {
+              "p50_ms": 24.67,
+              "p95_ms": 26.11
+            },
+            {
+              "p50_ms": 23.39,
+              "p95_ms": 26.23
+            },
+            {
+              "p50_ms": 23.79,
+              "p95_ms": 25.62
+            }
+          ]
+        },
+        "core_lookup_only": {
+          "p50_ms": 22.37,
+          "p95_ms": 24.49,
+          "n": 200,
+          "p95_min_ms": 24.15,
+          "p95_max_ms": 25.12,
+          "rounds": [
+            {
+              "p50_ms": 20.66,
+              "p95_ms": 24.49
+            },
+            {
+              "p50_ms": 23.58,
+              "p95_ms": 25.0
+            },
+            {
+              "p50_ms": 23.24,
+              "p95_ms": 25.12
+            },
+            {
+              "p50_ms": 22.21,
+              "p95_ms": 24.15
+            },
+            {
+              "p50_ms": 22.37,
+              "p95_ms": 24.33
+            }
+          ]
+        },
+        "headroom_ms": 46.48,
+        "load": {
+          "cores": 16,
+          "threshold_1min": 8.0,
+          "rounds": [
+            {
+              "start": [
+                3.84,
+                4.01,
+                4.72
+              ],
+              "end": [
+                3.82,
+                3.98,
+                4.69
+              ]
+            },
+            {
+              "start": [
+                3.82,
+                3.98,
+                4.69
+              ],
+              "end": [
+                5.3,
+                4.32,
+                4.8
+              ]
+            },
+            {
+              "start": [
+                5.3,
+                4.32,
+                4.8
+              ],
+              "end": [
+                5.01,
+                4.34,
+                4.79
+              ]
+            },
+            {
+              "start": [
+                5.01,
+                4.34,
+                4.79
+              ],
+              "end": [
+                4.98,
+                4.39,
+                4.8
+              ]
+            },
+            {
+              "start": [
+                4.98,
+                4.39,
+                4.8
+              ],
+              "end": [
+                5.18,
+                4.48,
+                4.82
+              ]
+            }
+          ],
+          "loaded": false
+        },
+        "core_imports": {
+          "method": "measured 2026-12-15 with CPython 3.14.7 -X importtime, median of 7 runs; cumulative ms, nested and first-importer-pays; lookup-only path",
+          "cumulative_ms": {
+            "bulletproof_core.adapters.claude_code": 1.25,
+            "bulletproof_core.events": 0.81,
+            "dataclasses": 0.0,
+            "inspect": 0.0,
+            "subprocess": 0.0,
+            "json": 1.08,
+            "contextlib": 0.0,
+            "typing": 0.0
+          }
+        },
+        "after_port": null
+      }
+    ],
+    "before_import_cut": {
+      "note": "The measurement before the hook's import path was cut (dataclasses, typing, eager subprocess), recorded at commit 056bc6b. Its core figure was the lookup-only path (unregistered policy); there is no full-path figure from before the cut.",
+      "date": "2026-12-15",
+      "budget_gap": null,
+      "by_python": [
+        {
+          "python": "CPython 3.9.6",
+          "old": {
+            "p50_ms": 95.01,
+            "p95_ms": 106.07,
+            "p95_min_ms": 104.86,
+            "p95_max_ms": 107.71
+          },
+          "core_lookup_only": {
+            "p50_ms": 91.28,
+            "p95_ms": 98.24,
+            "p95_min_ms": 97.99,
+            "p95_max_ms": 100.24
+          },
+          "core_imports_cumulative_ms": {
+            "bulletproof_core.adapters.claude_code": 24.19,
+            "bulletproof_core.events": 22.72,
+            "dataclasses": 18.66,
+            "inspect": 16.53,
+            "subprocess": 11.35,
+            "json": 11.51,
+            "contextlib": 10.44,
+            "typing": 4.74
+          }
+        },
+        {
+          "python": "CPython 3.14.7",
+          "old": {
+            "p50_ms": 57.59,
+            "p95_ms": 67.51,
+            "p95_min_ms": 63.21,
+            "p95_max_ms": 73.12
+          },
+          "core_lookup_only": {
+            "p50_ms": 32.08,
+            "p95_ms": 35.42,
+            "p95_min_ms": 33.76,
+            "p95_max_ms": 38.39
+          },
+          "core_imports_cumulative_ms": {
+            "bulletproof_core.adapters.claude_code": 5.94,
+            "bulletproof_core.events": 5.04,
+            "dataclasses": 3.43,
+            "inspect": 3.17,
+            "subprocess": 3.24,
+            "json": 0.94,
+            "contextlib": 0.28,
+            "typing": 1.04
+          }
+        }
+      ]
+    }
+  },
+  "secret_output_guard": {
+    "p50_ms": 53.76,
+    "p95_ms": 60.16,
+    "n": 200,
+    "python": "CPython 3.9.6",
+    "machine": "Apple M4 Max, 16 cores",
+    "baseline_tag": "governance--v0.5.0",
+    "date": "2026-12-15",
+    "rounds": 5,
+    "warmup": 20,
+    "payloads": 39,
+    "max_payload_bytes": 65536,
+    "ancestry_depth": 6,
+    "budget": "after_port p95 <= 1.10 x old p95, same interpreter (enforced from H5)",
+    "core_note": "No policy is ported yet (H5 ports the guards). core_full_path ran the core hook with a registered no-op allow policy: stdin read, parse, to_core_event, lazy imports, stdout guard, evaluate and render, so its figures are the hook's own overhead on the full path, not a guard's work; the budget and headroom_ms come from it. core_lookup_only ran the hook with this guard's name, which is not registered, so it exits at the policy lookup before reading stdin; it is kept for comparison only. H5/H6 re-measure the ported policy into after_port.",
+    "loaded": false,
+    "budget_gap": null,
+    "by_python": [
+      {
+        "python": "CPython 3.9.6",
+        "old": {
+          "p50_ms": 53.76,
+          "p95_ms": 60.16,
+          "n": 200,
+          "p95_min_ms": 57.93,
+          "p95_max_ms": 65.83,
+          "rounds": [
+            {
+              "p50_ms": 53.72,
+              "p95_ms": 57.93
+            },
+            {
+              "p50_ms": 53.63,
+              "p95_ms": 58.27
+            },
+            {
+              "p50_ms": 54.28,
+              "p95_ms": 60.16
+            },
+            {
+              "p50_ms": 55.39,
+              "p95_ms": 62.38
+            },
+            {
+              "p50_ms": 53.76,
+              "p95_ms": 65.83
+            }
+          ]
+        },
+        "core_full_path": {
+          "p50_ms": 58.94,
+          "p95_ms": 65.82,
+          "n": 200,
+          "p95_min_ms": 63.11,
+          "p95_max_ms": 70.06,
+          "rounds": [
+            {
+              "p50_ms": 58.76,
+              "p95_ms": 63.11
+            },
+            {
+              "p50_ms": 58.78,
+              "p95_ms": 63.63
+            },
+            {
+              "p50_ms": 59.25,
+              "p95_ms": 65.82
+            },
+            {
+              "p50_ms": 60.18,
+              "p95_ms": 68.3
+            },
+            {
+              "p50_ms": 58.94,
+              "p95_ms": 70.06
+            }
+          ]
+        },
+        "core_lookup_only": {
+          "p50_ms": 57.42,
+          "p95_ms": 63.86,
+          "n": 200,
+          "p95_min_ms": 61.28,
+          "p95_max_ms": 70.99,
+          "rounds": [
+            {
+              "p50_ms": 57.22,
+              "p95_ms": 61.28
+            },
+            {
+              "p50_ms": 57.19,
+              "p95_ms": 61.95
+            },
+            {
+              "p50_ms": 57.9,
+              "p95_ms": 63.86
+            },
+            {
+              "p50_ms": 58.6,
+              "p95_ms": 66.81
+            },
+            {
+              "p50_ms": 57.42,
+              "p95_ms": 70.99
+            }
+          ]
+        },
+        "headroom_ms": 0.36,
+        "load": {
+          "cores": 16,
+          "threshold_1min": 8.0,
+          "rounds": [
+            {
+              "start": [
+                5.18,
+                4.48,
+                4.82
+              ],
+              "end": [
+                5.72,
+                4.68,
+                4.88
+              ]
+            },
+            {
+              "start": [
+                5.72,
+                4.68,
+                4.88
+              ],
+              "end": [
+                6.0,
+                4.87,
+                4.94
+              ]
+            },
+            {
+              "start": [
+                6.0,
+                4.87,
+                4.94
+              ],
+              "end": [
+                5.96,
+                4.96,
+                4.97
+              ]
+            },
+            {
+              "start": [
+                5.96,
+                4.96,
+                4.97
+              ],
+              "end": [
+                6.11,
+                5.11,
+                5.02
+              ]
+            },
+            {
+              "start": [
+                6.11,
+                5.11,
+                5.02
+              ],
+              "end": [
+                5.46,
+                5.08,
+                5.01
+              ]
+            }
+          ],
+          "loaded": false
+        },
+        "core_imports": {
+          "method": "measured 2026-12-15 with CPython 3.9.6 -X importtime, median of 7 runs; cumulative ms, nested and first-importer-pays; lookup-only path",
+          "cumulative_ms": {
+            "bulletproof_core.adapters.claude_code": 5.12,
+            "bulletproof_core.events": 4.0,
+            "dataclasses": 0.0,
+            "inspect": 0.0,
+            "subprocess": 0.0,
+            "json": 21.54,
+            "contextlib": 0.0,
+            "typing": 0.0
+          }
+        },
+        "after_port": null
+      },
+      {
+        "python": "CPython 3.14.7",
+        "old": {
+          "p50_ms": 21.14,
+          "p95_ms": 23.27,
+          "n": 200,
+          "p95_min_ms": 23.07,
+          "p95_max_ms": 24.39,
+          "rounds": [
+            {
+              "p50_ms": 20.1,
+              "p95_ms": 23.07
+            },
+            {
+              "p50_ms": 21.14,
+              "p95_ms": 23.27
+            },
+            {
+              "p50_ms": 21.93,
+              "p95_ms": 24.39
+            },
+            {
+              "p50_ms": 21.16,
+              "p95_ms": 23.49
+            },
+            {
+              "p50_ms": 20.68,
+              "p95_ms": 23.2
+            }
+          ]
+        },
+        "core_full_path": {
+          "p50_ms": 22.91,
+          "p95_ms": 25.38,
+          "n": 200,
+          "p95_min_ms": 24.89,
+          "p95_max_ms": 26.73,
+          "rounds": [
+            {
+              "p50_ms": 21.73,
+              "p95_ms": 25.13
+            },
+            {
+              "p50_ms": 23.04,
+              "p95_ms": 25.38
+            },
+            {
+              "p50_ms": 24.05,
+              "p95_ms": 26.73
+            },
+            {
+              "p50_ms": 22.91,
+              "p95_ms": 25.57
+            },
+            {
+              "p50_ms": 22.53,
+              "p95_ms": 24.89
+            }
+          ]
+        },
+        "core_lookup_only": {
+          "p50_ms": 21.61,
+          "p95_ms": 24.05,
+          "n": 200,
+          "p95_min_ms": 23.44,
+          "p95_max_ms": 24.97,
+          "rounds": [
+            {
+              "p50_ms": 20.49,
+              "p95_ms": 23.71
+            },
+            {
+              "p50_ms": 21.61,
+              "p95_ms": 24.05
+            },
+            {
+              "p50_ms": 22.52,
+              "p95_ms": 24.97
+            },
+            {
+              "p50_ms": 21.62,
+              "p95_ms": 24.23
+            },
+            {
+              "p50_ms": 21.16,
+              "p95_ms": 23.44
+            }
+          ]
+        },
+        "headroom_ms": 0.22,
+        "load": {
+          "cores": 16,
+          "threshold_1min": 8.0,
+          "rounds": [
+            {
+              "start": [
+                5.46,
+                5.08,
+                5.01
+              ],
+              "end": [
+                4.96,
+                4.99,
+                4.98
+              ]
+            },
+            {
+              "start": [
+                4.96,
+                4.99,
+                4.98
+              ],
+              "end": [
+                4.83,
+                4.96,
+                4.97
+              ]
+            },
+            {
+              "start": [
+                4.83,
+                4.96,
+                4.97
+              ],
+              "end": [
+                4.7,
+                4.92,
+                4.96
+              ]
+            },
+            {
+              "start": [
+                4.7,
+                4.92,
+                4.96
+              ],
+              "end": [
+                4.51,
+                4.86,
+                4.94
+              ]
+            },
+            {
+              "start": [
+                4.51,
+                4.86,
+                4.94
+              ],
+              "end": [
+                4.09,
+                4.75,
+                4.89
+              ]
+            }
+          ],
+          "loaded": false
+        },
+        "core_imports": {
+          "method": "measured 2026-12-15 with CPython 3.14.7 -X importtime, median of 7 runs; cumulative ms, nested and first-importer-pays; lookup-only path",
+          "cumulative_ms": {
+            "bulletproof_core.adapters.claude_code": 1.23,
+            "bulletproof_core.events": 0.8,
+            "dataclasses": 0.0,
+            "inspect": 0.0,
+            "subprocess": 0.0,
+            "json": 1.08,
+            "contextlib": 0.0,
+            "typing": 0.0
+          }
+        },
+        "after_port": null
+      }
+    ],
+    "before_import_cut": {
+      "note": "The measurement before the hook's import path was cut (dataclasses, typing, eager subprocess), recorded at commit 056bc6b. Its core figure was the lookup-only path (unregistered policy); there is no full-path figure from before the cut.",
+      "date": "2026-12-15",
+      "budget_gap": "CPython 3.9.6: core overhead p95 105.71 ms > budget 1.10 x old p95 59.75 = 65.73 ms; CPython 3.14.7: core overhead p95 36.17 ms > budget 1.10 x old p95 23.74 = 26.11 ms. With no policy ported, the hook alone is over budget, so the H5 port of this guard cannot meet it until the hook's import cost is cut. H4/H5 prerequisite: import subprocess lazily, and replace dataclasses/typing in the hot path (see core_imports).",
+      "by_python": [
+        {
+          "python": "CPython 3.9.6",
+          "old": {
+            "p50_ms": 55.79,
+            "p95_ms": 59.75,
+            "p95_min_ms": 58.42,
+            "p95_max_ms": 62.12
+          },
+          "core_lookup_only": {
+            "p50_ms": 98.68,
+            "p95_ms": 105.71,
+            "p95_min_ms": 101.02,
+            "p95_max_ms": 107.45
+          },
+          "core_imports_cumulative_ms": {
+            "bulletproof_core.adapters.claude_code": 24.87,
+            "bulletproof_core.events": 23.31,
+            "dataclasses": 19.02,
+            "inspect": 16.85,
+            "subprocess": 11.71,
+            "json": 12.49,
+            "contextlib": 11.12,
+            "typing": 4.85
+          }
+        },
+        {
+          "python": "CPython 3.14.7",
+          "old": {
+            "p50_ms": 21.09,
+            "p95_ms": 23.74,
+            "p95_min_ms": 23.04,
+            "p95_max_ms": 24.53
+          },
+          "core_lookup_only": {
+            "p50_ms": 32.55,
+            "p95_ms": 36.17,
+            "p95_min_ms": 35.5,
+            "p95_max_ms": 37.72
+          },
+          "core_imports_cumulative_ms": {
+            "bulletproof_core.adapters.claude_code": 6.19,
+            "bulletproof_core.events": 5.26,
+            "dataclasses": 3.53,
+            "inspect": 3.26,
+            "subprocess": 3.43,
+            "json": 0.99,
+            "contextlib": 0.3,
+            "typing": 1.08
+          }
+        }
+      ]
+    }
+  }
+}

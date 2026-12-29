@@ -1,0 +1,79 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.9', '3.12']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      # -v: the log names every skipped test and its reason.
+      - run: python -m unittest discover -v -s tests -t .
+
+  # The tests that compare the core with the repositories its policies were ported from, at the
+  # commits tests/golden/BASELINE.md records. They skip in the job above; here a skip is a failure.
+  baselines:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: BulletproofSoftwareAI/bulletproof-governance-plugin
+          ref: 4806b26ee708d6a6b9fcfb39515c27cd3203913f # governance--v0.5.0
+          path: .baselines/governance
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: BulletproofSoftwareAI/bulletproof-governance-plugin
+          ref: bd47bdfe8ebb6fd0897208da094e4b169addd88f # governance 0.6.0: session_collision_guard.py records its own writes
+          path: .baselines/governance-main
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: BulletproofSoftwareAI/bulletproof-validation-gate
+          ref: e72c02c9de25767106b86145c8a04b1905323245 # main after PR #17
+          path: .baselines/validation-gate
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.9' # the version the baselines were recorded with
+      - name: Governance and validation-gate decide as recorded
+        env:
+          BULLETPROOF_GOVERNANCE_GUARDS: ${{ github.workspace }}/.baselines/governance/guards
+          BULLETPROOF_GOVERNANCE_ROOT: ${{ github.workspace }}/.baselines/governance
+          BULLETPROOF_VALIDATION_GATE: ${{ github.workspace }}/.baselines/validation-gate/completion_claim_gate.py
+        run: >-
+          python tools/run_no_skip.py
+          tests.test_golden_parity.BaselineSelfCheckTest.test_replay_old_vs_old_is_clean
+          tests.test_approval_gate.Parity.test_baseline_self_check
+          tests.test_approval_gate.Parity.test_surface_fallback_is_governance_text
+          tests.test_approval_gate.Parity.test_monitor_is_the_one_stricter_shell
+          tests.test_outbound_surface.Parity.test_baseline_self_check
+          tests.test_policy_engine.GovernanceReplayTest.test_core_replay_is_identical
+          tests.test_policy_engine.GovernanceReplayTest.test_the_observing_runner_changes_nothing
+          tests.test_golden_done_check.Replay.test_baseline_gate_replays_identically
+          tests.test_bench.LiveBudgetTest.test_core_within_a_generous_ceiling_of_the_old_guard
+          tests.test_secret_output_guard.ReleasedGuard.test_not_weaker_than_the_released_guard_apart_from_its_fixed_names
+      - name: The session guard decides as recorded
+        env:
+          BULLETPROOF_GOVERNANCE_GUARDS: ${{ github.workspace }}/.baselines/governance-main/guards
+        run: python tools/run_no_skip.py tests.test_session_collision_guard.Parity.test_baseline_self_check

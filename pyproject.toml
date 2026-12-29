@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bulletproof-core"
+version = "0.1.0"
+description = "Framework-neutral decision core for Bulletproof guards."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+dependencies = []
+
+[project.urls]
+Source = "https://github.com/BulletproofSoftwareAI/bulletproof-core"
+Changelog = "https://github.com/BulletproofSoftwareAI/bulletproof-core/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]

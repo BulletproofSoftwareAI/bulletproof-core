@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:bulletproof:payload:verdict:v1",
+  "title": "bulletproof-core Verdict v1",
+  "description": "The core's decision for one event. Adapters render it as the framework's native response.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["decision"],
+  "properties": {
+    "decision": {
+      "enum": ["allow", "deny", "ask", "modify", "continue"]
+    },
+    "reason": {"type": "string", "default": ""},
+    "updated_input": {"type": ["object", "null"], "default": null},
+    "context": {"type": ["string", "null"], "default": null},
+    "notice": {"type": ["string", "null"], "default": null},
+    "enforcement": {"$ref": "#/$defs/enforcement", "default": "blocking"},
+    "degraded": {"type": "boolean", "default": false},
+    "policy": {"type": "string", "default": ""}
+  },
+  "$defs": {
+    "enforcement": {
+      "enum": ["blocking", "advisory", "gateway", "unavailable"]
+    }
+  }
+}

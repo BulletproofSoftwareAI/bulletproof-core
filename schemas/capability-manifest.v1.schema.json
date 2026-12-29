@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:bulletproof:manifest:capability:v1",
+  "title": "bulletproof-core capability manifest v1",
+  "description": "Per adapter: the enforcement level each control can actually honour on the framework, and a note on why. Every control must be listed. policy_levels lists the policies that get less than their control's level, each with a note in policy_notes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["adapter", "framework", "framework_versions", "levels", "notes"],
+  "properties": {
+    "adapter": {"type": "string"},
+    "framework": {"type": "string"},
+    "framework_versions": {"type": "string"},
+    "levels": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tool_guard", "input_modify", "done_check", "context_inject", "subagent_check", "memory", "trust_check"],
+      "properties": {
+        "tool_guard": {"$ref": "#/$defs/enforcement"},
+        "input_modify": {"$ref": "#/$defs/enforcement"},
+        "done_check": {"$ref": "#/$defs/enforcement"},
+        "context_inject": {"$ref": "#/$defs/enforcement"},
+        "subagent_check": {"$ref": "#/$defs/enforcement"},
+        "memory": {"$ref": "#/$defs/enforcement"},
+        "trust_check": {"$ref": "#/$defs/enforcement"}
+      }
+    },
+    "notes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tool_guard", "input_modify", "done_check", "context_inject", "subagent_check", "memory", "trust_check"],
+      "properties": {
+        "tool_guard": {"type": "string"},
+        "input_modify": {"type": "string"},
+        "done_check": {"type": "string"},
+        "context_inject": {"type": "string"},
+        "subagent_check": {"type": "string"},
+        "memory": {"type": "string"},
+        "trust_check": {"type": "string"}
+      }
+    },
+    "policy_levels": {"type": "object", "additionalProperties": {"$ref": "#/$defs/enforcement"}},
+    "policy_notes": {"type": "object", "additionalProperties": {"type": "string"}}
+  },
+  "$defs": {
+    "enforcement": {
+      "enum": ["blocking", "advisory", "gateway", "unavailable"]
+    }
+  }
+}
