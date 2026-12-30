@@ -15,6 +15,15 @@ First release. It holds everything listed by date below.
 - `SECURITY.md` says how to report a vulnerability and what the policies do not protect against.
 - `tools/public_text_check.py` looks for private paths, addresses and names in the files and the history.
 
+## 2026-12-29, unreleased (after 0.1.0)
+
+- Audit chain: a row whose `prev_hash` is not 64 lowercase hex digits, or a first row whose
+  `prev_hash` is not 64 zeros, is a problem of that row, so `seal` no longer continues after it.
+  `verify` already rejected such a chain; a valid chain verifies and continues as before.
+- A `Person` whose id is a reserved word, such as `verified`, is recorded as unknown with a note, as
+  the same word given as text was.
+- The comment in the `release-notes` workflow says that pull requests by Dependabot need no line here.
+
 ## 2026-12-29
 
 - New stdio MCP proxy (`docs/mcp-proxy.md`): it stands between any MCP client and one MCP server,

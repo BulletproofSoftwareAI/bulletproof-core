@@ -206,6 +206,17 @@ class ChainTest(unittest.TestCase):
             with self.assertRaises(SchemaError):
                 audit.seal(record, ts=ts)
 
+    def test_a_prev_hash_that_no_chain_can_have_is_a_problem_of_the_row_itself(self):
+        record = audit.decision_record(_event(), decide(_event(), []))
+        rows = _chain()
+        for i, value in ((0, SHA), (0, ""), (1, ""), (1, "x"), (1, "AB" * 32), (1, SHA + "\n")):
+            with self.subTest(value, row=i + 1):
+                row = dict(rows[i], prev_hash=value)
+                row["hash"] = audit.row_hash(row)
+                with self.assertRaises(SchemaError):
+                    audit.seal(record, row, ts=TS)
+                self.assertEqual(len(audit.verify(rows[:i] + [row])), 1)
+
     def test_seal_stamps_the_time_and_leaves_its_input_alone(self):
         record = audit.decision_record(_event(), decide(_event(), []))
         before = copy.deepcopy(record)
