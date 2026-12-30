@@ -45,12 +45,11 @@ def resolve_person(setting: Any = None, env: Optional[Mapping[str, str]] = None)
             setting = (os.environ if env is None else env).get(PERSON_ENV) or None
             if setting is None:
                 return Person(), ""
-        if type(setting) is Person:
-            return Person(setting.id, setting.assurance), ""
+        person = Person(setting.id, setting.assurance) if type(setting) is Person else Person(setting)
         # An id that reads as a claim about itself ("verified") is a mistake or a trick.
-        if type(setting) is str and len(setting) <= 32 and setting.lower() in PERSON_ASSURANCES:
+        if person.id is not None and person.id.lower() in PERSON_ASSURANCES:
             raise SchemaError("person.id is a reserved word")
-        return Person(setting), ""
+        return person, ""
     except Exception:  # noqa: BLE001 - whatever is wrong with a setting, the check goes on
         pass
     return Person(), "%s is not a usable person id; the person is recorded as unknown" % source

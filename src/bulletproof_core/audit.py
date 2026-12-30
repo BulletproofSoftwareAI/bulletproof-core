@@ -215,6 +215,10 @@ def _row_problem(row: Any) -> str:
             return "hash does not match its content"
     except SchemaError as exc:
         return "cannot be hashed: %s" % exc
+    if not _HEX64.match(row["prev_hash"]):
+        return "prev_hash is not 64 lowercase hex digits"
+    if row["seq"] == 1 and row["prev_hash"] != GENESIS:
+        return "prev_hash of the first row is not 64 zeros"
     try:
         _check_people(row)
     except SchemaError as exc:

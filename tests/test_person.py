@@ -199,6 +199,13 @@ class ResolveTest(unittest.TestCase):
                     self.assertEqual(person, Person())
                     self.assertIn(PERSON_ENV, note)
 
+    def test_a_reserved_word_is_refused_as_the_id_of_a_person_too(self):
+        for word in ("verified", "Verified", "unknown", "self-declared"):
+            with self.subTest(word):
+                person, note = resolve_person(Person(word), {PERSON_ENV: "bob"})
+                self.assertEqual(person, Person())
+                self.assertIn("the person setting", note)
+
     def test_an_environment_that_cannot_be_read_is_unknown(self):
         class Bad(dict):
             def get(self, *a):
