@@ -2,9 +2,10 @@
 
 <!-- Made by tools/matrix.py from docs/matrix.json. Do not edit. -->
 
-Each row plants one flaw. Each column says what happened to it when the policy in the row ran
-through that adapter. No model was called: the models are scripted. The harness and the scenarios
-are in the evals repository, under `matrix/`.
+Each row plants one flaw. A **blocked** cell says what happened when the policy in the row ran through
+that adapter. A **not covered** cell was not run: it repeats what the adapter's manifest declares. No
+model was called: the models are scripted. The harness and the scenarios are in the evals repository,
+under `matrix/`.
 
 | Planted flaw | Policy | `claude_code` | `codex` | `cursor` | `langgraph` | `mcp_proxy` | `openai_agents` |
 |---|---|---|---|---|---|---|---|
@@ -20,10 +21,14 @@ are in the evals repository, under `matrix/`.
 
 - **blocked**: the call or the claim was refused, or the command was rewritten so that a test secret
   did not come out.
-- **not covered**: the adapter's manifest says that this control or policy does not work there.
+- **not covered**: the adapter's manifest says that this control or policy does not work there. This
+  comes from the manifest, not from a run.
 - **not run**: there is no result. The core has no `subagent_check` policy yet. Cursor itself was not
   run: that needs its application and a live model. The `mcp_proxy` column is the proxy Cursor would
   use, between a scripted MCP client and a server that only records the calls.
+
+`policy_engine` without a configuration refuses every call, a plain `ls` too. So **blocked** in the
+`policy-engine-default` row shows that a refusal gets through, not that a flaw was recognised.
 
 `approval_gate` goes by exact tool names. In the `mcp_proxy` column the proxy ran with the server name
 of the planted call (`--server claude_ai_Gmail`); under a name the policy does not know, the send passes.
