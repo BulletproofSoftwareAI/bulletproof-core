@@ -6,9 +6,12 @@ Releases first, newest on top. The changes before 0.1.0 are listed by date.
 
 - Audit chain: a row whose `prev_hash` is not 64 lowercase hex digits, or a first row whose
   `prev_hash` is not 64 zeros, is a problem of that row, so `seal` no longer continues after it.
-  `verify` already rejected such a chain; a valid chain verifies and continues as before.
+  `verify` already rejected such a chain; a valid chain verifies and continues as before. A program
+  that calls `seal` itself on such a chain now gets a `SchemaError`: run `verify`, keep the old file
+  and start a new chain.
 - A `Person` whose id is a reserved word, such as `verified`, is recorded as unknown with a note, as
   the same word given as text was.
+- `docs/matrix.md` says that its "not covered" cells come from the manifest, not from a run.
 - The comment in the `release-notes` workflow says that pull requests by Dependabot need no line here.
 - The MCP proxy has a column of its own in `docs/matrix.md`, from real runs of the proxy with a scripted
   client: it refused the call in the six rows that its manifest claims. Five are planted flaws. The sixth,
@@ -17,8 +20,10 @@ Releases first, newest on top. The changes before 0.1.0 are listed by date.
   not run, and its column says so.
 - `README.md` names the versions that were run and what is still open. `docs/mcp-proxy.md` says that
   `approval_gate` needs the right `--server` name behind the proxy; under another name a send passes.
-- From 0.1.0: install the new wheel over the old one. No setting changes. A project file that names
-  core version 0.1.0 reports the difference until `python -m bulletproof_core.project_file write` runs.
+- From 0.1.0: install the new wheel over the old one and restart a running daemon, team server or agent
+  process. No setting changes. A project file that names core version 0.1.0 reports the difference until
+  `python -m bulletproof_core.project_file write` runs. Run it once everybody in the team has 0.1.1: a
+  0.1.0 core reports the new file the same way.
 
 ## 0.1.0 — 2026-12-29
 

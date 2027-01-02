@@ -12,7 +12,7 @@ No file, no change: an adapter then answers as before and reports nothing.
 
 ```json
 {
-  "core_version": "0.1.0",
+  "core_version": "0.1.1",
   "format": "bulletproof-project/v1",
   "plan": {
     "path": "docs/plan.md",
