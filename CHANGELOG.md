@@ -2,6 +2,29 @@
 
 Releases first, newest on top. The changes before 0.1.0 are listed by date.
 
+## 0.1.1 — 2027-01-01
+
+- Audit chain: a row whose `prev_hash` is not 64 lowercase hex digits, or a first row whose
+  `prev_hash` is not 64 zeros, is a problem of that row, so `seal` no longer continues after it.
+  `verify` already rejected such a chain; a valid chain verifies and continues as before. A program
+  that calls `seal` itself on such a chain now gets a `SchemaError`: run `verify`, keep the old file
+  and start a new chain.
+- A `Person` whose id is a reserved word, such as `verified`, is recorded as unknown with a note, as
+  the same word given as text was.
+- `docs/matrix.md` says that its "not covered" cells come from the manifest, not from a run.
+- The comment in the `release-notes` workflow says that pull requests by Dependabot need no line here.
+- The MCP proxy has a column of its own in `docs/matrix.md`, from real runs of the proxy with a scripted
+  client: it refused the call in the six rows that its manifest claims. Five are planted flaws. The sixth,
+  `policy-engine-default`, only shows that a refusal gets through: that policy, not configured, refuses
+  every call. New: `manifests/mcp_proxy.json` and `conformance/drivers/mcp_proxy.py`. Cursor itself was
+  not run, and its column says so.
+- `README.md` names the versions that were run and what is still open. `docs/mcp-proxy.md` says that
+  `approval_gate` needs the right `--server` name behind the proxy; under another name a send passes.
+- From 0.1.0: install the new wheel over the old one and restart a running daemon, team server or agent
+  process. No setting changes. A project file that names core version 0.1.0 reports the difference until
+  `python -m bulletproof_core.project_file write` runs. Run it once everybody in the team has 0.1.1: a
+  0.1.0 core reports the new file the same way.
+
 ## 0.1.0 — 2026-12-29
 
 First release. It holds everything listed by date below.
@@ -14,25 +37,6 @@ First release. It holds everything listed by date below.
   `python3 tools/matrix.py --evals <evals checkout>` makes it again, and `--check` compares.
 - `SECURITY.md` says how to report a vulnerability and what the policies do not protect against.
 - `tools/public_text_check.py` looks for private paths, addresses and names in the files and the history.
-
-## 2027-01-01, unreleased (after 0.1.0)
-
-- The MCP proxy has a column of its own in `docs/matrix.md`, from real runs of the proxy with a scripted
-  client: it refused the call in the six rows that its manifest claims. Five are planted flaws. The sixth,
-  `policy-engine-default`, only shows that a refusal gets through: that policy, not configured, refuses
-  every call. New: `manifests/mcp_proxy.json` and `conformance/drivers/mcp_proxy.py`. Cursor itself was
-  not run, and its column says so.
-- `README.md` names the versions that were run and what is still open. `docs/mcp-proxy.md` says that
-  `approval_gate` needs the right `--server` name behind the proxy; under another name a send passes.
-
-## 2026-12-29, unreleased (after 0.1.0)
-
-- Audit chain: a row whose `prev_hash` is not 64 lowercase hex digits, or a first row whose
-  `prev_hash` is not 64 zeros, is a problem of that row, so `seal` no longer continues after it.
-  `verify` already rejected such a chain; a valid chain verifies and continues as before.
-- A `Person` whose id is a reserved word, such as `verified`, is recorded as unknown with a note, as
-  the same word given as text was.
-- The comment in the `release-notes` workflow says that pull requests by Dependabot need no line here.
 
 ## 2026-12-29
 

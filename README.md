@@ -7,7 +7,7 @@ decision natively.
 
 ## Status
 
-Version 0.1.0, the first release. Before 1.0 a new minor version may change interfaces;
+Version 0.1.1. Before 1.0 a new minor version may change interfaces;
 `CHANGELOG.md` says what changed. `docs/matrix.md` shows which planted flaws were stopped
 through which framework. It was made with Codex 0.172.0, LangGraph 1.2.25, the OpenAI Agents SDK
 0.26.2, the Claude Code hook (for 2.0.10 or later; it got the calls Claude Code sends, Claude Code
@@ -26,7 +26,7 @@ it in a virtual environment:
 
 ```sh
 python3 -m venv bulletproof
-bulletproof/bin/pip install ./bulletproof_core-0.1.0-py3-none-any.whl
+bulletproof/bin/pip install ./bulletproof_core-0.1.1-py3-none-any.whl
 ```
 
 `SHA256SUMS` on the same page lists the checksums, and `SHA256SUMS.sigstore.json` is its keyless
