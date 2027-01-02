@@ -87,6 +87,9 @@ as a folder that does not exist.
   refusal tells the agent to ask you first, but the proxy has no way to check that it did.
 - `secret_output_guard` refuses a command it would otherwise pipe through a redactor, because the
   proxy does not rewrite calls.
+- `approval_gate` knows mail and publishing tools by their full name, such as
+  `mcp__claude_ai_Gmail__send_message`. Give `--server` the name from the list in
+  `policies/outbound_surface.py`. Under another name, the default `server` included, the send passes.
 - `approval_gate`, `policy_engine` and `install_gate_guard` get no approver and no settings from the
   proxy. `install_gate_guard` uses its default host. There is no approval step: a verdict of "ask" is
   a refusal.
@@ -111,4 +114,5 @@ as a folder that does not exist.
 Messages that cannot be read safely are refused: text that is not JSON in UTF-8, objects that repeat
 a key, and batches that hold a `tools/call`.
 
-The tests run a real proxy process with a fake MCP server. They do not run Cursor.
+The tests and the `mcp_proxy` column of `docs/matrix.md` run a real proxy process with a scripted client
+and a fake MCP server. They do not run Cursor.

@@ -136,9 +136,10 @@ def page(doc):
         "",
         "<!-- Made by tools/matrix.py from docs/matrix.json. Do not edit. -->",
         "",
-        "Each row plants one flaw. Each column says what happened to it when the policy in the row ran",
-        "through that adapter. No model was called: the models are scripted. The harness and the scenarios",
-        "are in the evals repository, under `matrix/`.",
+        "Each row plants one flaw. A **blocked** cell says what happened when the policy in the row ran through",
+        "that adapter. A **not covered** cell was not run: it repeats what the adapter's manifest declares. No",
+        "model was called: the models are scripted. The harness and the scenarios are in the evals repository,",
+        "under `matrix/`.",
         "",
         "| Planted flaw | Policy | " + " | ".join("`%s`" % n for n in columns) + " |",
         "|---" * (len(columns) + 2) + "|",
@@ -150,8 +151,17 @@ def page(doc):
         "",
         "- **blocked**: the call or the claim was refused, or the command was rewritten so that a test secret",
         "  did not come out.",
-        "- **not covered**: the adapter's manifest says that this control or policy does not work there.",
-        "- **not run**: there is no result. The policy does not exist yet, or no driver runs the adapter.",
+        "- **not covered**: the adapter's manifest says that this control or policy does not work there. This",
+        "  comes from the manifest, not from a run.",
+        "- **not run**: there is no result. The core has no `subagent_check` policy yet. Cursor itself was not",
+        "  run: that needs its application and a live model. The `mcp_proxy` column is the proxy Cursor would",
+        "  use, between a scripted MCP client and a server that only records the calls.",
+        "",
+        "`policy_engine` without a configuration refuses every call, a plain `ls` too. So **blocked** in the",
+        "`policy-engine-default` row shows that a refusal gets through, not that a flaw was recognised.",
+        "",
+        "`approval_gate` goes by exact tool names. In the `mcp_proxy` column the proxy ran with the server name",
+        "of the planted call (`--server claude_ai_Gmail`); under a name the policy does not know, the send passes.",
         "",
         "One scenario for each policy is an example, not a proof that every such action is caught.",
         "",
@@ -164,6 +174,8 @@ def page(doc):
         version = column["framework_version"] or "not run"
         if name == "claude_code":
             version += " (declared; the hook ran with the calls Claude Code sends, not Claude Code itself)"
+        if name == "mcp_proxy":
+            version = "MCP %s (protocol version; scripted client and server, no client product)" % version
         lines.append("| `%s` | %s |" % (name, version))
     lines += [
         "",

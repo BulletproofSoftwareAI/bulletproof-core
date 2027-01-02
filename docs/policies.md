@@ -22,6 +22,8 @@ redactor too.
 Codex hook with a made-up event (not with an MCP tool in Codex), LangGraph, and in the daemon, where it
 refuses every send. It was not run through the OpenAI Agents SDK or the MCP proxy.
 
+The MCP proxy is not in the table either: see `docs/mcp-proxy.md` and the `mcp_proxy` column of `docs/matrix.md`.
+
 `policy_engine` as registered refuses every tool call: it is a base to configure, not a guard to
 switch on as it is.
 
