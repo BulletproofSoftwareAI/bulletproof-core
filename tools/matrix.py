@@ -151,7 +151,12 @@ def page(doc):
         "- **blocked**: the call or the claim was refused, or the command was rewritten so that a test secret",
         "  did not come out.",
         "- **not covered**: the adapter's manifest says that this control or policy does not work there.",
-        "- **not run**: there is no result. The policy does not exist yet, or no driver runs the adapter.",
+        "- **not run**: there is no result. The core has no `subagent_check` policy yet. Cursor itself was not",
+        "  run: that needs its application and a live model. The `mcp_proxy` column is the proxy Cursor would",
+        "  use, between a scripted MCP client and a server that only records the calls.",
+        "",
+        "`approval_gate` goes by exact tool names. In the `mcp_proxy` column the proxy ran with the server name",
+        "of the planted call (`--server claude_ai_Gmail`); under a name the policy does not know, the send passes.",
         "",
         "One scenario for each policy is an example, not a proof that every such action is caught.",
         "",
@@ -164,6 +169,8 @@ def page(doc):
         version = column["framework_version"] or "not run"
         if name == "claude_code":
             version += " (declared; the hook ran with the calls Claude Code sends, not Claude Code itself)"
+        if name == "mcp_proxy":
+            version = "MCP %s (protocol version; scripted client and server, no client product)" % version
         lines.append("| `%s` | %s |" % (name, version))
     lines += [
         "",

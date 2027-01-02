@@ -9,7 +9,12 @@ decision natively.
 
 Version 0.1.0, the first release. Before 1.0 a new minor version may change interfaces;
 `CHANGELOG.md` says what changed. `docs/matrix.md` shows which planted flaws were stopped
-through which framework, and which cells were not run.
+through which framework. It was made with Codex 0.172.0, LangGraph 1.2.25, the OpenAI Agents SDK
+0.26.2, the Claude Code hook (for 2.0.10 or later; it got the calls Claude Code sends, Claude Code
+itself was not run) and the MCP proxy (MCP 2025-06-18, with a scripted client). Cells that were not run:
+
+- **Cursor itself.** It needs its application and a live model. Only the proxy it would use was run.
+- **The sub-agent check on Claude Code.** The core has no such policy yet.
 
 ## Install
 

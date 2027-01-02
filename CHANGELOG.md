@@ -15,6 +15,14 @@ First release. It holds everything listed by date below.
 - `SECURITY.md` says how to report a vulnerability and what the policies do not protect against.
 - `tools/public_text_check.py` looks for private paths, addresses and names in the files and the history.
 
+## 2027-01-01, unreleased (after 0.1.0)
+
+- The MCP proxy has a column of its own in `docs/matrix.md`, from real runs of the proxy with a scripted
+  client: it refused the six planted flaws that its manifest claims. New: `manifests/mcp_proxy.json` and
+  `conformance/drivers/mcp_proxy.py`. Cursor itself was not run, and its column says so.
+- `README.md` names the versions that were run and what is still open. `docs/mcp-proxy.md` says that
+  `approval_gate` needs the right `--server` name behind the proxy; under another name a send passes.
+
 ## 2026-12-29, unreleased (after 0.1.0)
 
 - Audit chain: a row whose `prev_hash` is not 64 lowercase hex digits, or a first row whose

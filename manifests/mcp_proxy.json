@@ -1,0 +1,23 @@
+{
+  "adapter": "mcp_proxy",
+  "framework": "mcp",
+  "framework_versions": "2025-06-18 (MCP protocol version over stdio; no MCP client product was run)",
+  "levels": {
+    "tool_guard": "gateway",
+    "input_modify": "unavailable",
+    "done_check": "unavailable",
+    "context_inject": "unavailable",
+    "subagent_check": "unavailable",
+    "memory": "unavailable",
+    "trust_check": "unavailable"
+  },
+  "notes": {
+    "tool_guard": "gateway-only: only calls to an MCP server that is configured through bulletproof_core.adapters.mcp_proxy are decided. The client's built-in tools and MCP servers configured without the proxy are not covered, and whoever can edit the client's MCP settings can remove the proxy. A denied tools/call gets a JSON-RPC error with the reason and does not reach the server; proved with a real proxy process, a scripted client and a recording server by tests/test_mcp_proxy_driver.py. An ask verdict is refused, because the proxy has no approval step (tests/test_mcp_proxy.py::GateTest.test_only_allow_runs). Which arguments are read as a command or a file write is decided by their names (docs/mcp-proxy.md). manifests/cursor.json is about one client, Cursor, which was not run.",
+    "input_modify": "Unavailable: the proxy does not rewrite calls. A modify verdict is refused (tests/test_mcp_proxy.py::GateTest.test_only_allow_runs).",
+    "done_check": "Unavailable: an MCP server is not told when the agent stops.",
+    "context_inject": "Unavailable: the proxy adds nothing to the model's context.",
+    "subagent_check": "Unavailable: an MCP server is not told about sub-agents.",
+    "memory": "Unavailable: recall depends on context injection.",
+    "trust_check": "Unavailable: no trust-check policy has been run through the proxy."
+  }
+}
